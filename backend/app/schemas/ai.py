@@ -29,5 +29,4 @@ class ShipmentExplanation(StrictModel):
     explanation: str = Field(min_length=1)
 
 class ExplainShipmentRequest(StrictModel):
-    context: AvailableShipmentContext | UnavailableShipmentContext
     prompt: str = Field(min_length=1)

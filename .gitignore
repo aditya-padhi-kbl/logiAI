@@ -9,3 +9,5 @@ __pycache__/
 /**/*.d.ts
 /**/node_modules
 experiments/
+.idea
+.zed

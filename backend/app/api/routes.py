@@ -1,9 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.db.session import get_session
+from app.api.dependencies.dependecies import SessionDep
 from app.schemas.party import PartyCreate, PartyResponse
 from app.schemas.shipment import ShipmentCreate, ShipmentEventResponse, ShipmentListResponse, ShipmentResponse, ShipmentStatus, ShipmentStatusUpdate
 from app.services.shipments import InvalidTransitionError, NotFoundError, ShipmentService
@@ -13,7 +11,7 @@ from app.schemas.ai import AvailableShipmentContext, UnavailableShipmentContext
 router = APIRouter(prefix="/api")
 service = ShipmentService()
 shipmentInvestigationService = ShipmentInvestigationService()
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
+
 
 @router.post("/parties", response_model=PartyResponse, status_code=status.HTTP_201_CREATED)
 async def create_party(payload: PartyCreate, session: SessionDep) -> PartyResponse:

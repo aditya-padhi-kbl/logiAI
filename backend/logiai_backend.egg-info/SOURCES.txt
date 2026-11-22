@@ -20,7 +20,11 @@ app/schemas/party.py
 app/schemas/shipment.py
 app/services/__init__.py
 app/services/investigations.py
+app/services/shipmentInvestigationService.py
+app/services/shipment_explanation.py
 app/services/shipments.py
+app/services/llm/__init__.py
+app/services/llm/protocol.py
 logiai_backend.egg-info/PKG-INFO
 logiai_backend.egg-info/SOURCES.txt
 logiai_backend.egg-info/dependency_links.txt
