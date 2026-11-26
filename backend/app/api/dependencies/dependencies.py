@@ -16,7 +16,10 @@ LLMProviderDep = Annotated[
 ]
 
 
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
+SessionDep = Annotated[
+    AsyncSession,
+    Depends(get_session)
+]
 
 def get_shipment_explanation_service(llm: LLMProviderDep) -> ShipmentExplanationService:
     return ShipmentExplanationService(llm=llm, shipment_investigation_service=ShipmentInvestigationService())

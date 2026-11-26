@@ -10,21 +10,18 @@ from app.api.ai.ai_routes import ai_router
 from app.core.config import settings
 from app.db.session import engine
 from app.services.llm.groq_provider import GroqProvider
-from app.services.shipmentExplanationService import ShipmentExplanationService
-from app.services.shipmentInvestigationService import ShipmentInvestigationService
-
-
+from app.services.llm.exception import LLMError
+from app.api.exception_handler import llm_exception_handler
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     groq_client = AsyncGroq(
-        api_key=settings.groq_api_key
+        api_key=settings.groq_api_key,
+        timeout=settings.groq_timeout,
+        max_retries=settings.groq_max_retries,
     )
     llm_provider = GroqProvider(groq_client, settings.groq_model)
     app.state.llm_provider = llm_provider
-    app.state.shipment_explanation_service = ShipmentExplanationService(
-        llm_provider, ShipmentInvestigationService()
-    )
     try:
         async with engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
@@ -39,7 +36,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 app = FastAPI(title="LogiAI API", version="0.1.0", lifespan=lifespan)
 app.include_router(router)
 app.include_router(ai_router)
-
+app.add_exception_handler(LLMError, llm_exception_handler)
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {

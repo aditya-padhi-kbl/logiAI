@@ -6,6 +6,7 @@ SQLAlchemy[asyncio]<3,>=2.0.43
 asyncpg<1,>=0.30
 alembic<2,>=1.16
 groq>=1.7.0
+starlette>=1.8.0
 
 [dev]
 httpx<1,>=0.28

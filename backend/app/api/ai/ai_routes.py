@@ -1,14 +1,10 @@
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException
-from app.api.dependencies.dependecies import SessionDep, ShipmentExplanationServiceDep
+from app.api.dependencies.dependencies import SessionDep, ShipmentExplanationServiceDep
 from app.schemas.ai import ShipmentExplanation, ExplainShipmentRequest
 from app.services.shipments import NotFoundError
 ai_router = APIRouter(prefix="/api/ai", tags=["ai"])
-
-
-
-
 
 @ai_router.post("/shipments/{shipment_id}/explanations")
 async def create_shipment_explanation(

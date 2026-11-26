@@ -3,7 +3,12 @@ pyproject.toml
 app/__init__.py
 app/main.py
 app/api/__init__.py
+app/api/exception_handler.py
 app/api/routes.py
+app/api/ai/__init__.py
+app/api/ai/ai_routes.py
+app/api/dependencies/__init__.py
+app/api/dependencies/dependencies.py
 app/core/__init__.py
 app/core/config.py
 app/db/__init__.py
@@ -20,10 +25,12 @@ app/schemas/party.py
 app/schemas/shipment.py
 app/services/__init__.py
 app/services/investigations.py
+app/services/shipmentExplanationService.py
 app/services/shipmentInvestigationService.py
-app/services/shipment_explanation.py
 app/services/shipments.py
 app/services/llm/__init__.py
+app/services/llm/exception.py
+app/services/llm/groq_provider.py
 app/services/llm/protocol.py
 logiai_backend.egg-info/PKG-INFO
 logiai_backend.egg-info/SOURCES.txt

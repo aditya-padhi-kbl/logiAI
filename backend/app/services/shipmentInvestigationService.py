@@ -17,7 +17,4 @@ class ShipmentInvestigationService:
             return UnavailableShipmentContext(available=False)
         events = await self.shipments.events(session, shipment_id)
         timelines: ShipmentTimeline = build_shipment_timelines(events)
-        return AvailableShipmentContext(available=True,
-                                    timeline=timelines,
-                                        shipment=shipment
-                                        )
+        return AvailableShipmentContext(available=True, timeline=timelines, shipment=shipment)

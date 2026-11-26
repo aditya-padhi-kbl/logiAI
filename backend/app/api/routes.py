@@ -1,7 +1,7 @@
 from typing import Annotated
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from app.api.dependencies.dependecies import SessionDep
+from app.api.dependencies.dependencies import SessionDep
 from app.schemas.party import PartyCreate, PartyResponse
 from app.schemas.shipment import ShipmentCreate, ShipmentEventResponse, ShipmentListResponse, ShipmentResponse, ShipmentStatus, ShipmentStatusUpdate
 from app.services.shipments import InvalidTransitionError, NotFoundError, ShipmentService
