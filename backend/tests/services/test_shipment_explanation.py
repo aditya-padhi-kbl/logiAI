@@ -5,7 +5,7 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.ai.ai_routes import explanation
+from app.api.ai.ai_routes import create_shipment_explanation
 from app.schemas.ai import (
     AvailableShipmentContext,
     ExplainShipmentRequest,
@@ -54,7 +54,7 @@ class MissingExplanationService:
 @pytest.mark.asyncio
 async def test_explanation_route_returns_404_for_missing_shipment() -> None:
     with pytest.raises(HTTPException) as error:
-        await explanation(
+        await create_shipment_explanation(
             uuid4(),
             ExplainShipmentRequest(prompt="Explain this shipment"),
             cast(AsyncSession, None),
